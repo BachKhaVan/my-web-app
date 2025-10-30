@@ -1,0 +1,71 @@
+<!--Code HTML trước: làm layout cơ bản, header, main, footer-->
+
+<!--day la khai bao kieu tai nguyen, bat buoc co de trinh dien hien thi dung-->
+<!DOCTYPE html>
+<html lang="vi">
+  <!--Mở thẻ <html> — gói toàn bộ nội dung web
+lang="vi" → báo trình duyệt nội dung chính tiếng Việt,-->
+<head> <!--chứa thông tin về trang, không hiển thị trực tiếp ra cho người dùng, thường gồm
+  tên trang, font, style, script, meta, favicon,...-->
+<meta charset="UTF-8"> <!--bảng mã ký tự cho trang là UTF-8, giúp hiển thị tiếng việt có dấu-->
+<meta name="viewport" content="width=device-width, initia, l-scale=1.0">
+<!--width=device-width → chiều rộng trang = chiều rộng màn hình thiết bị
+initial-scale=1.0 → zoom mặc định là 1:1 -->
+
+<title>Web Hotel App Mẫu</title>
+<!--Tên trang hiển thị trên tab trình duyệt. Bạn có thể đổi thành tên đồ án của bạn.-->
+
+<link rel="stylesheet" href="styles.css">
+<!--liên kết với styles.css trong thư mục Webapp -->
+</head>
+<body>
+  <!--header: thanh đầu trang, chứa logo hoặc menu-->
+<header>
+  <h1>Hotel Management</h1>    <!--thay đổi chỗ này để đổi tên tiêu dề-->
+  <nav>
+    <button id="homeBtn">Trang chủ</button>
+    <button id="cartBtn">Giỏ hàng (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Trang chủ -->
+   <!--phần chính, chứa trang chủ, giỏ hàng, form đặt hàng-->
+  <section id="homePage" class="page">
+    <input id="search" placeholder="Tìm kiếm...">
+    <div id="itemList" class="grid"></div>
+  </section>
+
+  <!-- Giỏ hàng -->
+  <section id="cartPage" class="page hidden">
+    <h2>Giỏ hàng</h2>
+    <div id="cartList"></div>
+    <div>
+      <strong>Tổng: <span id="cartTotal">0</span> đ</strong>
+      <button id="checkoutBtn">Thanh toán</button>
+      <button id="clearCart">Xóa giỏ</button>
+    </div>
+  </section>
+
+  <!-- Form thanh toán -->
+  <section id="checkoutPage" class="page hidden">
+    <h2>Thông tin đặt hàng</h2>
+    <form id="checkoutForm">
+      <label>Họ tên: <input name="name" required></label>
+      <label>Email: <input name="email" type="email" required></label>
+      <label>Số điện thoại: <input name="phone" required></label>
+      <label>Ghi chú: <textarea name="note"></textarea></label>
+      <button type="submit">Gửi đơn</button>
+      <button type="button" id="backCart">Quay lại giỏ</button>
+    </form>
+  </section>
+</main>
+
+<!--chân trang, chứa thông tin bổ sung-->
+<footer>
+  <p>Frontend đồ án — Mẫu đơn giản</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
